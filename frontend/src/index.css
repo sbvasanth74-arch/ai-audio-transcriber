@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --signal: #6C63FF;
+    --wave: #00D4AA;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-900 text-ink-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(108, 99, 255, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(0, 212, 170, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-500 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-signal hover:bg-signal-light text-white font-medium px-5 py-2.5 rounded-xl 
+           transition-all duration-200 flex items-center gap-2 disabled:opacity-50 
+           disabled:cursor-not-allowed active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-ink-700 hover:bg-ink-600 text-ink-100 font-medium px-5 py-2.5 rounded-xl 
+           transition-all duration-200 flex items-center gap-2 border border-ink-600
+           active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-ink-300 hover:text-ink-100 hover:bg-ink-800 font-medium px-4 py-2 
+           rounded-lg transition-all duration-150 flex items-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/20 hover:bg-red-500/30 text-red-400 hover:text-red-300 
+           border border-red-500/30 font-medium px-5 py-2.5 rounded-xl transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-ink-800/80 backdrop-blur-sm border border-ink-700/60 rounded-2xl p-6;
+  }
+
+  .input {
+    @apply bg-ink-800 border border-ink-600 text-ink-100 placeholder:text-ink-400
+           rounded-xl px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-signal/40
+           focus:border-signal/60 transition-all duration-200;
+  }
+
+  .label {
+    @apply text-sm font-medium text-ink-300 mb-1.5 block;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-queued {
+    @apply badge bg-amber/20 text-amber-light border border-amber/30;
+  }
+
+  .badge-processing {
+    @apply badge bg-signal/20 text-signal-light border border-signal/30;
+  }
+
+  .badge-done {
+    @apply badge bg-wave/20 text-wave-light border border-wave/30;
+  }
+
+  .badge-failed {
+    @apply badge bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  .waveform-bar {
+    @apply inline-block w-1 bg-signal rounded-full;
+  }
+}
+
+/* Waveform animation */
+.waveform-bar:nth-child(1) { animation: wave 1.5s ease-in-out infinite 0s; height: 12px; }
+.waveform-bar:nth-child(2) { animation: wave 1.5s ease-in-out infinite 0.2s; height: 20px; }
+.waveform-bar:nth-child(3) { animation: wave 1.5s ease-in-out infinite 0.1s; height: 16px; }
+.waveform-bar:nth-child(4) { animation: wave 1.5s ease-in-out infinite 0.3s; height: 24px; }
+.waveform-bar:nth-child(5) { animation: wave 1.5s ease-in-out infinite 0.15s; height: 18px; }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.7; }
+  50% { transform: scaleY(1.3); opacity: 1; }
+}
